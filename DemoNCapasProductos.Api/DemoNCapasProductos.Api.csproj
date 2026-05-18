@@ -12,11 +12,12 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="9.0.10" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\DemoNCapasProductos.Application\DemoNCapasProductos.Application.csproj" />
-    <ProjectReference Include="..\DemoNCapasProductos.Infrastucture\DemoNCapasProductos.Infrastucture.csproj" />
+    <ProjectReference Include="..\DemoNCapasProductos.Infrastucture\DemoNCapasProductos.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
