@@ -4,6 +4,7 @@ using DemoNCapasProductos.Domain.Interfaces;
 using DemoNCapasProductos.Infrastructure.Data;
 using DemoNCapasProductos.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -29,13 +30,27 @@ builder.Services.AddCors(options =>
     });
 });
 
+// SWAGGER
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Title = "Demo API",
+        Version = "v1"
+    });
+});
 
 var app = builder.Build();
 
+// SWAGGER
 app.UseSwagger();
-app.UseSwaggerUI();
+
+app.UseSwaggerUI(c =>
+{
+    c.SwaggerEndpoint("/swagger/v1/swagger.json", "Demo API V1");
+});
 
 app.UseCors("PermitirFrontend");
 
